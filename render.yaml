@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: constitutional-video-analysis
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: constitutional-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+
+databases:
+  - name: constitutional-db
+    engine: postgres
+    plan: free
+    version: "15"
